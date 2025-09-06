@@ -39,10 +39,11 @@ const Navbar = () => {
 
   const navigationItems = [
     { label: 'Início', href: '/', type: 'link' },
-    { label: 'Estatísticas', href: '/estatisticas', type: 'link' },
     { label: 'Sobre', action: () => scrollToSection('about'), type: 'scroll' },
+    { label: 'Como funciona', action: () => scrollToSection('business-benefits'), type: 'scroll' },
     { label: 'Governança & Compliance', action: () => scrollToSection('governance'), type: 'scroll' },
     { label: 'Logística', action: () => scrollToSection('logistics'), type: 'scroll' },
+    { label: 'Estatísticas', href: '/estatisticas', type: 'link' },
     { label: 'Visualização de Rotas', action: () => scrollToSection('route-visualization'), type: 'scroll' },
   ];
 

@@ -4,6 +4,7 @@ import Statistics from "@/components/Statistics";
 import Governance from "@/components/Governance";
 import About from "@/components/About";
 import Logistics from "@/components/Logistics";
+import BusinessBenefits from "@/components/BusinessBenefits";
 
 const Index = () => {
   return (
@@ -16,12 +17,16 @@ const Index = () => {
       <div id="about">
         <About />
       </div>
+      <div id="business-benefits">
+        <BusinessBenefits />
+      </div>
       <div id="governance">
         <Governance />
       </div>
       <div id="logistics">
         <Logistics />
       </div>
+      
     </div>
   );
 };

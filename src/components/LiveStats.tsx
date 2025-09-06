@@ -100,76 +100,7 @@ const LiveStats = () => {
   return (
     <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
       <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-            <Badge variant="outline" className="text-green-700 border-green-300">
-              Dados em Tempo Real
-            </Badge>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Impacto do Corredor Lobito
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Acompanhe o crescimento e desempenho da maior plataforma de comércio 
-            regional da África Austral
-          </p>
-        </div>
-
-        {/* Main Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {stats.map((stat, index) => (
-            <Card key={index} className={`${stat.borderColor} border-2 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1`}>
-              <CardContent className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`p-3 rounded-lg ${stat.bgColor}`}>
-                    <div className={stat.color}>
-                      {stat.icon}
-                    </div>
-                  </div>
-                  <Badge variant="secondary" className="text-green-700 bg-green-100">
-                    {stat.trend}
-                  </Badge>
-                </div>
-                
-                <div className="space-y-2">
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
-                    {stat.value}
-                  </h3>
-                  <p className="font-semibold text-gray-700">{stat.title}</p>
-                  <p className="text-sm text-gray-500">{stat.subtitle}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Live Metrics Bar */}
-        <Card className="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
-          <CardContent className="p-6">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-4 bg-green-400 rounded-full animate-pulse"></div>
-                <h3 className="text-lg font-semibold">Métricas Ao Vivo</h3>
-              </div>
-              
-              <div className="flex flex-col md:flex-row gap-6 md:gap-12">
-                {liveMetrics.map((metric, index) => (
-                  <div key={index} className="flex items-center gap-3 text-center md:text-left">
-                    <div className="text-blue-200">
-                      {metric.icon}
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold">{metric.value}</p>
-                      <p className="text-sm text-blue-100">{metric.label}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        
 
         {/* Business Impact Section */}
         <div className="mt-16 text-center">

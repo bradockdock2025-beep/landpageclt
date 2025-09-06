@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Package, DollarSign, Truck, FileCheck, Lock } from "lucide-react";
-
+import LiveStats from "@/components/LiveStats";
 
 
 const About = () => {
@@ -43,7 +43,7 @@ const About = () => {
           A Plataforma Digital Corredor do Lobito  conecta <span className="font-semibold text-primary">empresas, produtores,vendedores, Compradores Corporativos, clientes, operadores, despachantes, governos</span>.
           </p>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-          A plataforma integra <span className="font-semibold text-primary">produtos, serviços, preços, logística e  conformidade fiscal</span> em um só ecossistema.
+          A plataforma integra <span className="font-semibold text-muted-foreground ">produtos, serviços, preços, logística e  conformidade fiscal</span> em um só ecossistema.
           </p>
          
         </div>
@@ -67,8 +67,25 @@ const About = () => {
             </Card>
           ))}
         </div>
-
-        
+        {/* LiveStats */}
+          <LiveStats />
+            {/* Call to Action */}
+        <div className="text-center mt-16">
+          <Card className="bg-gradient-to-r from-blue-600 to-purple-600 text-white max-w-2xl mx-auto">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold mb-4">
+                Junte-se aos Líderes do Mercado
+              </h3>
+              <p className="text-blue-100 mb-6">
+                Transforme sua operação e expanda seus negócios com a plataforma 
+                mais confiável da região
+              </p>
+              <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+                Começar Agora
+              </button>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Marketplace Access Notice */}
         <div className="bg-gradient-to-r from-primary/5 to-secondary/5 border border-primary/20 rounded-2xl p-8 text-center mt-16">
