@@ -20,20 +20,24 @@ export default function Home() {
         <Statistics />
       </div>
 
-      <div id="business-benefits">
-        <BusinessBenefits />
-      </div>
+      
       
       <div id="governance">
         <Governance />
       </div>
+
+      <div id="business-benefits">
+        <BusinessBenefits />
+      </div>
+      
       <div id="logistics">
         <Logistics />
       </div>
       <div id="route-visualization">
         <RouteVisualization />
       </div>
-      <Testimonials />
+     
+      
     </div>
   );
 }

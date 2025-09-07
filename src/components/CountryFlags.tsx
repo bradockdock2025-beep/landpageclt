@@ -116,24 +116,12 @@ const CountryFlags = () => {
   ];
 
   return (
-    <div className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50 relative overflow-hidden">
+    <div className="py-16  to-indigo-50 relative overflow-hidden">
       {/* Animated Background Elements */}
       
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-12 animate-fade-in">
-          <Badge className="mb-4 bg-blue-100 text-blue-700 border-blue-200 animate-bounce">
-            <FileText className="w-4 h-4 mr-2 animate-spin" />
-            Regulamentação Internacional
-          </Badge>
-          <h4 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6 animate-slide-up">
-            União dos Países Membros
-          </h4>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto animate-slide-up delay-200">
-            Clique nas bandeiras para visualizar as políticas regulatórias específicas de cada país membro do Corredor de Lobito
-          </p>
-        </div>
-
+       
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
           {countries.map((country, index) => (
             <Dialog key={index} open={openModal === country.name} onOpenChange={(open) => setOpenModal(open ? country.name : null)}>

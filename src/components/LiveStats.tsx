@@ -98,7 +98,7 @@ const LiveStats = () => {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+    <section className="py-16 from-slate-50 to-blue-50">
       <div className="container mx-auto px-4">
         
 
@@ -106,7 +106,7 @@ const LiveStats = () => {
         <div className="mt-16 text-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="space-y-3">
-              <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-slate-900 to-blue-900 text-white text-white rounded-full flex items-center justify-center mx-auto">
                 <TrendingUp className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-xl font-bold text-gray-900">Crescimento Sustentável</h3>
@@ -116,7 +116,7 @@ const LiveStats = () => {
             </div>
             
             <div className="space-y-3">
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-slate-900 to-blue-900 text-white text-white rounded-full flex items-center justify-center mx-auto">
                 <Users className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-xl font-bold text-gray-900">Rede Empresarial</h3>
@@ -126,7 +126,7 @@ const LiveStats = () => {
             </div>
             
             <div className="space-y-3">
-              <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-slate-900 to-blue-900 text-white text-white rounded-full flex items-center justify-center mx-auto">
                 <Globe className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-xl font-bold text-gray-900">Integração Regional</h3>

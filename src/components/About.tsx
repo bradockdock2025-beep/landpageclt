@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Package, DollarSign, Truck, FileCheck, Lock } from "lucide-react";
 import LiveStats from "@/components/LiveStats";
-
+import corridorImage from "@/assets/corredor1.jpg";
 
 const About = () => {
   const features = [
@@ -48,59 +48,46 @@ const About = () => {
          
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {features.map((feature, index) => (
-            <Card key={index} className="text-center hover:shadow-lg transition-all duration-300 group border-0 bg-card/80 backdrop-blur-sm">
-              <CardHeader>
-                <div className="mx-auto mb-4 p-4 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-full w-fit group-hover:scale-110 transition-transform duration-300">
+            <div key={index} className="bg-gradient-to-br from-slate-900 to-blue-900 text-white rounded-lg p-6 hover:bg-blue-400/10 transition-all duration-300 group">
+              <div className="mb-4">
+                <div className="text-orange-400 mb-3">
                   {feature.icon}
                 </div>
-                <CardTitle className="text-lg font-bold text-foreground">
+                <h3 className="text-lg font-bold text-white mb-3">
                   {feature.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
+                </h3>
+                <p className="text-white text-sm leading-relaxed">
                   {feature.description}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           ))}
         </div>
         {/* LiveStats */}
           <LiveStats />
-            {/* Call to Action */}
-        <div className="text-center mt-16">
-          <Card className="bg-gradient-to-r from-blue-600 to-purple-600 text-white max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-4">
-                Junte-se aos Líderes do Mercado
-              </h3>
-              <p className="text-blue-100 mb-6">
-                Transforme sua operação e expanda seus negócios com a plataforma 
-                mais confiável da região
-              </p>
-              <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
-                Começar Agora
-              </button>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Marketplace Access Notice */}
-        <div className="bg-gradient-to-r from-primary/5 to-secondary/5 border border-primary/20 rounded-2xl p-8 text-center mt-16">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Lock className="w-6 h-6 text-primary" />
-            <h3 className="text-2xl font-bold text-foreground">
-              Acesso Exclusivo
-            </h3>
-          </div>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            <span className="font-semibold text-primary">A Plataforma </span> é acessada por {" "}
-            <span className="font-semibold text-secondary">utilizadores autenticados</span> (empresas, produtores, clientes, operadores, despachantes, governos).
+      </div>
+      
+      {/* Call to Action - Full Width */}
+      <div 
+        className="relative bg-gradient-to-br from-slate-900 to-blue-900 text-white text-white py-16 px-8 text-center mt-16 bg-cover bg-center bg-no-repeat"
+        
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-blue-900 text-white"></div>
+        <div className="container mx-auto relative z-10">
+          <h3 className="text-3xl font-bold mb-4">
+            Junte-se aos Líderes do Mercado
+          </h3>
+          <p className="text-white mb-8 max-w-2xl mx-auto text-lg">
+            Transforme sua operação e expanda seus negócios com a plataforma mais confiável da região
           </p>
+          <button className="bg-blue-900 hover:bg-white hover:text-blue-900 hover:border-blue-900 border-white text-white px-8 py-3 rounded-full font-semibold transition-colors shadow-lg hover:shadow-xl">
+            Começar Agora
+          </button>
         </div>
       </div>
+    
     </section>
   );
 };

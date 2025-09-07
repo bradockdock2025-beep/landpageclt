@@ -68,22 +68,22 @@ const Logistics = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {logisticsFeatures.map((feature, index) => (
-            <Card key={index} className="hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-card to-muted/20">
+            <Card key={index} className="hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-slate-900 to-blue-900 ">
               <CardHeader>
                 <div className="flex items-start justify-between mb-4">
-                  <div className="p-3 bg-primary/10 rounded-full">
+                  <div className="p-3 bg-primary/10 rounded-full text-white">
                     {feature.icon}
                   </div>
                   <Badge className={`${getStatusColor(feature.status)} border-0`}>
                     {feature.status}
                   </Badge>
                 </div>
-                <CardTitle className="text-xl font-bold text-foreground">
+                <CardTitle className="text-xl font-bold text-white">
                   {feature.title}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">
+                <p className="text-white">
                   {feature.description}
                 </p>
               </CardContent>

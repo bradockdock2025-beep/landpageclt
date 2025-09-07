@@ -94,14 +94,14 @@ const BusinessBenefits = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section className="py-20">
       <div className="container mx-auto px-4">
       
 
         {/* Process Flow */}
         <div className="mb-20">
           <div className="text-center mb-12">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            <h3 className="text-2xl md:text-3xl font-bold text-black  mb-4">
               Como Funciona
             </h3>
             <p className="text-gray-600 max-w-2xl mx-auto">
@@ -112,14 +112,14 @@ const BusinessBenefits = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((step, index) => (
               <div key={index} className="relative">
-                <Card className="text-center hover:shadow-lg transition-shadow">
+                <Card className=" rounded-0 border bg-gradient-to-br from-slate-900 to-blue-900  text-center hover:shadow-lg transition-shadow  text-white ">
                   <CardContent className="p-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                    <div className="w-16 h-16 bg-gradient-to-br from-slate-900 to-blue-900 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
                       {step.step}
                     </div>
                     
-                    <h4 className="font-bold text-gray-900 mb-2">{step.title}</h4>
-                    <p className="text-sm text-gray-600">{step.description}</p>
+                    <h4 className="font-bold text-white mb-2">{step.title}</h4>
+                    <p className="text-sm text-white">{step.description}</p>
                   </CardContent>
                 </Card>
                 

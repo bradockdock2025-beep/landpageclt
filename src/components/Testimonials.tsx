@@ -134,91 +134,71 @@ const Testimonials = () => {
         </div>
 
         {/* Main Testimonial */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <Card className="border-2 border-blue-100 shadow-xl">
-            <CardContent className="p-8 md:p-3">
-              <div className="flex flex-col md:flex-row gap-8 items-center">
-                {/* Quote Section */}
-                <div className="flex-1 space-y-6">
-                  <div className="flex items-center gap-4 mb-6">
-                    <Quote className="w-8 h-8 text-blue-600" />
-                    <div className="flex">
-                      {[...Array(current.rating)].map((_, i) => (
-                        <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <blockquote className="text-xl md:text-1xl text-gray-700 leading-relaxed font-medium">
-                    "{current.quote}"
-                  </blockquote>
-                  
-                  <div className="flex items-center gap-3 pt-2 border-t border-gray-200">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                      {current.name.split(' ').map(n => n[0]).join('')}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-gray-900">{current.name}</h4>
-                      <p className="text-gray-600">{current.position}</p>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-sm font-medium text-blue-600">{current.company}</span>
-                        <span className="text-lg">{current.country}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Metrics Section */}
-                <div className="md:w-60">
-                  <Card className="bg-gradient-to-br from-blue-600 to-purple-600 text-white">
-                    <CardContent className="p-6">
-                      <div className="text-center mb-4">
-                        <div className="w-12 h-8 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                          {current.icon}
-                        </div>
-                        <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
-                          {current.industry}
-                        </Badge>
-                      </div>
-                      
-                      <div className="text-center">
-                        <div className="text-4xl font-bold mb-2">{current.metrics.improvement}</div>
-                        <div className="text-blue-100 text-sm">{current.metrics.metric}</div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-
-              {/* Navigation */}
-              <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-200">
+        <div className="max-w-5xl mx-auto mb-16">
+          <Card className="bg-white shadow-lg border-0 rounded-2xl overflow-hidden">
+            <CardContent className="p-0">
+              <div className="flex items-center gap-8 p-8">
+                {/* Navigation Left */}
                 <button
                   onClick={prevTestimonial}
-                  className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors"
+                  className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
                 >
-                  <ChevronLeft className="w-5 h-5" />
-                  Anterior
+                  <ChevronLeft className="w-5 h-5 text-gray-600" />
                 </button>
-                
-                <div className="flex gap-2">
-                  {testimonials.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentTestimonial(index)}
-                      className={`w-2 h-2 rounded-full transition-colors ${
-                        index === currentTestimonial ? 'bg-blue-600' : 'bg-gray-300'
-                      }`}
-                    />
-                  ))}
+
+                {/* Profile Image */}
+                <div className="flex-shrink-0">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                    {current.name.split(' ').map(n => n[0]).join('')}
+                  </div>
                 </div>
-                
+
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  {/* Name and Title */}
+                  <div className="mb-4">
+                    <h3 className="text-lg font-bold text-gray-900 mb-1">
+                      {current.name}
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      {current.position} at {current.company}
+                    </p>
+                  </div>
+
+                  {/* Quote */}
+                  <blockquote className="text-gray-700 text-base leading-relaxed">
+                    "{current.quote}"
+                  </blockquote>
+
+                  {/* Metrics Badge */}
+                  <div className="mt-4 flex items-center gap-3">
+                    <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
+                      {current.metrics.improvement} {current.metrics.metric}
+                    </Badge>
+                    <span className="text-sm text-gray-500">{current.country}</span>
+                  </div>
+                </div>
+
+                {/* Navigation Right */}
                 <button
                   onClick={nextTestimonial}
-                  className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors"
+                  className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
                 >
-                  Próximo
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-5 h-5 text-gray-600" />
                 </button>
+              </div>
+
+              {/* Dots Navigation */}
+              <div className="flex justify-center gap-2 pb-6">
+                {testimonials.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentTestimonial(index)}
+                    className={`w-2 h-2 rounded-full transition-colors ${
+                      index === currentTestimonial ? 'bg-blue-600' : 'bg-gray-300'
+                    }`}
+                  />
+                ))}
               </div>
             </CardContent>
           </Card>

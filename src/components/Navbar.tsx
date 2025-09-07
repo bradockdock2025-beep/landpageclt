@@ -120,7 +120,7 @@ const Navbar = () => {
                 size="sm"
                 className={cn(
                   "transition-all duration-300",
-                  !isScrolled && "border-white/30 text-white/90 hover:bg-white/10 hover:text-white"
+                  !isScrolled && "border-white/30 text-white/90 bg-white/1  hover:bg-white/10 hover:text-white"
                 )}
               >
                 Entrar

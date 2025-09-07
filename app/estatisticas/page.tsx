@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -7,18 +9,32 @@ import { BuyersRegionChart } from "@/components/charts/BuyersRegionChart"
 import { OriginCountriesChart } from "@/components/charts/OriginCountriesChart"
 import { TradeBalanceChart } from "@/components/charts/TradeBalanceChart"
 
+import { useEffect, useState } from "react"
+
 export default function EstatisticasPage() {
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  useEffect(() => {
+    setIsLoaded(true)
+  }, [])
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
-      <div className="bg-white border-b">
+      <div className={`bg-white border-b transform transition-all duration-1000 ease-out ${
+        isLoaded ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'
+      }`}>
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
-            <div>
+            <div className={`transform transition-all duration-1200 delay-300 ease-out ${
+              isLoaded ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
+            }`}>
               <h1 className="text-3xl font-bold text-gray-900">Estatísticas Públicas</h1>
               <p className="text-gray-600 mt-2">Dados transparentes sobre o movimento comercial do Corredor Lobito Digital</p>
             </div>
-            <Button className="flex items-center gap-2">
+            <Button className={`flex items-center gap-2 transform transition-all duration-1200 delay-500 ease-out hover:scale-105 ${
+              isLoaded ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
+            }`}>
               <Download className="h-4 w-4" />
               Gerar PDF
             </Button>
@@ -29,86 +45,96 @@ export default function EstatisticasPage() {
       <div className="container mx-auto px-4 py-8">
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card className="group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <Card className={`group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 transform ${
+            isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+          }`} style={{ transitionDelay: '600ms' }}>
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-blue-600/10"></div>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative">
               <div>
                 <CardTitle className="text-sm font-semibold text-slate-600 uppercase tracking-wide">Taxa de Produtos</CardTitle>
                 <div className="w-8 h-0.5 bg-blue-500 mt-2 group-hover:w-12 transition-all duration-300"></div>
               </div>
-              <div className="p-2 bg-blue-500/10 rounded-lg group-hover:bg-blue-500/20 transition-colors duration-300">
+              <div className="p-2 bg-blue-500/10 rounded-lg group-hover:bg-blue-500/20 transition-colors duration-300 group-hover:rotate-12 group-hover:scale-110">
                 <TrendingUp className="h-5 w-5 text-blue-600" />
               </div>
             </CardHeader>
             <CardContent className="relative">
-              <div className="text-3xl font-bold text-slate-900 mb-1">5.2M</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1 group-hover:scale-105 transition-transform duration-300">5.2M</div>
               <p className="text-sm text-slate-500 font-medium">Produtos comercializados</p>
-              <div className="absolute bottom-0 right-0 text-6xl font-bold text-blue-500/5 select-none">5.2M</div>
+              <div className="absolute bottom-0 right-0 text-6xl font-bold text-blue-500/5 select-none group-hover:text-blue-500/10 transition-colors duration-300">5.2M</div>
             </CardContent>
           </Card>
 
-          <Card className="group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <Card className={`group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 transform ${
+            isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+          }`} style={{ transitionDelay: '800ms' }}>
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-emerald-600/10"></div>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative">
               <div>
                 <CardTitle className="text-sm font-semibold text-slate-600 uppercase tracking-wide">Países Compradores</CardTitle>
                 <div className="w-8 h-0.5 bg-emerald-500 mt-2 group-hover:w-12 transition-all duration-300"></div>
               </div>
-              <div className="p-2 bg-emerald-500/10 rounded-lg group-hover:bg-emerald-500/20 transition-colors duration-300">
+              <div className="p-2 bg-emerald-500/10 rounded-lg group-hover:bg-emerald-500/20 transition-colors duration-300 group-hover:rotate-12 group-hover:scale-110">
                 <Users className="h-5 w-5 text-emerald-600" />
               </div>
             </CardHeader>
             <CardContent className="relative">
-              <div className="text-3xl font-bold text-slate-900 mb-1">45+</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1 group-hover:scale-105 transition-transform duration-300">45+</div>
               <p className="text-sm text-slate-500 font-medium">Mercados ativos</p>
-              <div className="absolute bottom-0 right-0 text-6xl font-bold text-emerald-500/5 select-none">45+</div>
+              <div className="absolute bottom-0 right-0 text-6xl font-bold text-emerald-500/5 select-none group-hover:text-emerald-500/10 transition-colors duration-300">45+</div>
             </CardContent>
           </Card>
 
-          <Card className="group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <Card className={`group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 transform ${
+            isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+          }`} style={{ transitionDelay: '1000ms' }}>
             <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-violet-600/10"></div>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative">
               <div>
                 <CardTitle className="text-sm font-semibold text-slate-600 uppercase tracking-wide">Estados Membros</CardTitle>
                 <div className="w-8 h-0.5 bg-violet-500 mt-2 group-hover:w-12 transition-all duration-300"></div>
               </div>
-              <div className="p-2 bg-violet-500/10 rounded-lg group-hover:bg-violet-500/20 transition-colors duration-300">
+              <div className="p-2 bg-violet-500/10 rounded-lg group-hover:bg-violet-500/20 transition-colors duration-300 group-hover:rotate-12 group-hover:scale-110">
                 <Building className="h-5 w-5 text-violet-600" />
               </div>
             </CardHeader>
             <CardContent className="relative">
-              <div className="text-3xl font-bold text-slate-900 mb-1">3</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1 group-hover:scale-105 transition-transform duration-300">3</div>
               <p className="text-sm text-slate-500 font-medium">Angola, Congo, Zâmbia</p>
-              <div className="absolute bottom-0 right-0 text-6xl font-bold text-violet-500/5 select-none">3</div>
+              <div className="absolute bottom-0 right-0 text-6xl font-bold text-violet-500/5 select-none group-hover:text-violet-500/10 transition-colors duration-300">3</div>
             </CardContent>
           </Card>
 
-          <Card className="group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <Card className={`group relative overflow-hidden bg-white border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 transform ${
+            isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+          }`} style={{ transitionDelay: '1200ms' }}>
             <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-amber-600/10"></div>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative">
               <div>
                 <CardTitle className="text-sm font-semibold text-slate-600 uppercase tracking-wide">Volume Financeiro</CardTitle>
                 <div className="w-8 h-0.5 bg-amber-500 mt-2 group-hover:w-12 transition-all duration-300"></div>
               </div>
-              <div className="p-2 bg-amber-500/10 rounded-lg group-hover:bg-amber-500/20 transition-colors duration-300">
+              <div className="p-2 bg-amber-500/10 rounded-lg group-hover:bg-amber-500/20 transition-colors duration-300 group-hover:rotate-12 group-hover:scale-110">
                 <DollarSign className="h-5 w-5 text-amber-600" />
               </div>
             </CardHeader>
             <CardContent className="relative">
-              <div className="text-3xl font-bold text-slate-900 mb-1">$4.2B</div>
+              <div className="text-3xl font-bold text-slate-900 mb-1 group-hover:scale-105 transition-transform duration-300">$4.2B</div>
               <p className="text-sm text-slate-500 font-medium">USD em 2024</p>
-              <div className="absolute bottom-0 right-0 text-6xl font-bold text-amber-500/5 select-none">$4.2B</div>
+              <div className="absolute bottom-0 right-0 text-6xl font-bold text-amber-500/5 select-none group-hover:text-amber-500/10 transition-colors duration-300">$4.2B</div>
             </CardContent>
           </Card>
         </div>
 
         {/* Charts Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 transform transition-all duration-1000 ease-out ${
+          isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`} style={{ transitionDelay: '1400ms' }}>
           {/* Products Chart */}
-          <Card>
+          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+              <CardTitle className="flex items-center gap-2 group-hover:text-blue-600 transition-colors duration-300">
+                <div className="w-3 h-3 bg-blue-500 rounded-full group-hover:scale-125 transition-transform duration-300"></div>
                 Produtos Mais Comercializados
               </CardTitle>
             </CardHeader>
@@ -118,10 +144,10 @@ export default function EstatisticasPage() {
           </Card>
 
           {/* Buyers Region Chart */}
-          <Card>
+          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+              <CardTitle className="flex items-center gap-2 group-hover:text-green-600 transition-colors duration-300">
+                <div className="w-3 h-3 bg-green-500 rounded-full group-hover:scale-125 transition-transform duration-300"></div>
                 Região dos Compradores
               </CardTitle>
             </CardHeader>
@@ -131,10 +157,10 @@ export default function EstatisticasPage() {
           </Card>
 
           {/* Origin Countries Chart */}
-          <Card>
+          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+              <CardTitle className="flex items-center gap-2 group-hover:text-purple-600 transition-colors duration-300">
+                <div className="w-3 h-3 bg-purple-500 rounded-full group-hover:scale-125 transition-transform duration-300"></div>
                 País de Origem dos Produtos
               </CardTitle>
             </CardHeader>
@@ -144,10 +170,10 @@ export default function EstatisticasPage() {
           </Card>
 
           {/* Trade Balance Chart */}
-          <Card>
+          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+              <CardTitle className="flex items-center gap-2 group-hover:text-orange-600 transition-colors duration-300">
+                <div className="w-3 h-3 bg-orange-500 rounded-full group-hover:scale-125 transition-transform duration-300"></div>
                 Contribuição na Balança Comercial
               </CardTitle>
             </CardHeader>
@@ -158,11 +184,13 @@ export default function EstatisticasPage() {
         </div>
 
         {/* Transparency Section */}
-        <Card className="bg-blue-600 text-white">
+        <Card className={`bg-gradient-to-br from-slate-900 to-blue-900 text-white hover:bg-blue-700 transition-all duration-500 hover:scale-[1.02] transform ${
+          isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`} style={{ transitionDelay: '1600ms' }}>
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4">Transparência Total</h3>
-            <p className="text-blue-100 max-w-2xl mx-auto">
-              Todas as estatísticas são atualizadas em tempo real e auditadas pela AI Auditor, garantindo 
+            <h3 className="text-2xl font-bold mb-4 hover:scale-105 transition-transform duration-300">Transparência Total</h3>
+            <p className="text-blue-100 max-w-2xl mx-auto hover:text-white transition-colors duration-300">
+              Todas as estatísticas são atualizadas em tempo real garantindo 
               total transparência nas operações do Corredor Lobito Digital.
             </p>
           </CardContent>
