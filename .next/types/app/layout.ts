@@ -1,4 +1,4 @@
-// File: /Users/macbookpro/webDevApp/developments/PROJETOS/lobitcorredor/lobito-digital-corridor/app/layout.tsx
+// File: /Users/macbookpro/webDevApp/developments/PROJETOS/lobitcorredor-landpage/lobito-digital-corridor/app/layout.tsx
 import * as entry from '../../../app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
